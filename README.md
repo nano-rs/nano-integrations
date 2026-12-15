@@ -152,9 +152,9 @@ export { collect };
 
 ### First run: point-forward
 
-Every collector starts point-forward (NAN-3697). A stream with no cursor starts
+Every collector starts point-forward. A stream with no cursor starts
 at `ctx.initialCursors[streamId]` (that stream's activation − 5 minutes), else
-`ctx.initialCursor` (never earlier, never "all the
+`ctx.initialCursor`; never earlier, never "all the
 history the vendor holds". There is no backfill option. An existing cursor is
 always resumed and never reset; a cursor that cannot be read restarts at the
 initial cursor and should log loudly.
