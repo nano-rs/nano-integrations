@@ -6,7 +6,9 @@ them in nano, with no agent to deploy and no log forwarder to run.
 
 ## Using this catalog
 
-nano syncs this repository by default. Open **Marketplace**, find the
+nano ships this catalog to enterprise installs by default as a signed content
+bundle published by app.nano.rs, and nano does not accept third-party catalogs.
+Open **Marketplace**, find the
 integration, and install it. Then open its **Connections** tab, supply
 credentials, pick the event streams you want, and nano starts pulling.
 
@@ -14,7 +16,7 @@ Each enabled stream becomes a log source, so collection shows up in
 **Ingestion → Log Sources** alongside every other feed.
 
 <details>
-<summary>Adding it manually (older installs, or your own fork)</summary>
+<summary>Adding it manually (older installs)</summary>
 
 There is currently no UI for adding a marketplace repository, so this is an API
 call:
@@ -28,7 +30,8 @@ curl -X POST https://<your-nano>/api/marketplace/repos \
        "auto_sync_enabled":true}'
 ```
 
-`enrichments_path` is the content path (the field name predates collectors).
+`enrichments_path` is the content path; the field name predates collectors.
+Only `github.com/nano-rs` repositories are accepted.
 
 </details>
 
@@ -108,7 +111,7 @@ exactly what `code.ts` ships against the same mock, and the stream's parser
 derives a stable `metadata.uid`). See [testing/README.md](testing/README.md).
 
 Field mapping is **not** done here. Collectors emit raw vendor events; the
-[parsers repo](https://github.com/nano-rs/parsers) maps them to OCSF/UDM. Keep
+[parsers repo](https://github.com/nano-rs/parsers) maps them to OCSF. Keep
 VRL out of this repo.
 
 ## Writing a collector
